@@ -8,12 +8,14 @@
 
 Press space on a Markdown file in Finder and read it rendered: headings, tables, code, callouts, frontmatter and LaTeX math, in a calm reading theme that follows light and dark mode.
 
-Spacedown is a macOS Quick Look extension. It renders in-process with bundled copies of marked, KaTeX and highlight.js, so it needs no network, no pandoc and no setup beyond opening the app once.
+Spacedown is a macOS Quick Look extension. It renders in-process with bundled copies of marked, KaTeX, highlight.js and Pele, so it needs no network, no pandoc and no setup beyond opening the app once.
+
+Quick Look and CLI HTML render fenced `mermaid` diagrams offline with [Pele](https://github.com/obsidianmd/pele). Each diagram is an embedded SVG image. Invalid or unsupported diagrams and blocks over 32,768 UTF-16 code units stay readable as code. DOCX keeps the source. See the [example](tests/fixture/mermaid.md).
 
 | Part | What it does | Needs |
 |---|---|---|
 | `Spacedown.app` | Quick Look preview for `.md` files | macOS 13 or later |
-| `spacedown` CLI | Companion renderer: Markdown to a self-contained HTML page through the same JavaScript core as Quick Look (marked, KaTeX, highlight.js), opened in a browser; `spacedown docx` exports a `.docx` | macOS and a shell; `pandoc` only for `docx` |
+| `spacedown` CLI | Companion renderer: Markdown to a self-contained HTML page through the same JavaScript core as Quick Look (marked, KaTeX, highlight.js, Pele), opened in a browser; `spacedown docx` exports a `.docx` | macOS and a shell; `pandoc` only for `docx` |
 | Safari drop extension (opt-in) | Drag a `.md` file onto a Safari tab to render it with the CLI | build from source and the CLI |
 
 ## Download
